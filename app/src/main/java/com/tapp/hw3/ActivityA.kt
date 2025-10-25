@@ -1,6 +1,7 @@
 package com.tapp.hw3
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -18,22 +19,25 @@ class ActivityA : AppCompatActivity() {
         openB.setOnClickListener {
             val intent = Intent(this, ActivityB::class.java)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            intent.putExtra("Color", editA.text.toString())
+            intent.putExtra(COLOR, editA.text.toString())
             startActivity(intent)
             
         }
 
         generateA.setOnClickListener {
-            val color = generateRandomColor()
-            editA.setText(color)
-
+            val colorNumber = generateRandomColor()
+            val colorHex = getColorHex(colorNumber)
+            editA.setText(colorHex)
         }
     }
-    fun generateRandomColor(): String{
-        val colorList = arrayListOf("#FF0000", "#00FF00", "#0000FF", "#FFFF00", "#FF00FF", "#00FFFF",
-            "#000000", "#FFFFFF", "#808080", "#FFA500", "#800080", "#FFC0CB", "#A52A2A", "#008000",
-            "#000080",)
-        val randomColor = colorList.random()
-        return randomColor
+    private fun generateRandomColor(): Int {
+        return Color.rgb(
+            (0..255).random(),
+            (0..255).random(),
+            (0..255).random()
+        )
+    }
+    fun getColorHex(colorInt: Int): String {
+        return String.format("#%06X", 0xFFFFFF and colorInt)
     }
 }

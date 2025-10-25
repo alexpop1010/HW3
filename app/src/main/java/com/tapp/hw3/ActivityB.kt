@@ -17,7 +17,7 @@ class ActivityB : AppCompatActivity() {
         setContentView(R.layout.activity_b)
         val openC = findViewById<Button>(R.id.openC)
         val Bfone = findViewById<ConstraintLayout>(R.id.main)
-        val color = intent.getStringExtra("Color")
+        val color = intent.getStringExtra(COLOR)
         try{
             Bfone.setBackgroundColor(color!!.toColorInt())
         } catch (e:Exception){
