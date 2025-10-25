@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.tapp.hw3"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.tapp.hw3"
